@@ -73,6 +73,12 @@ MODEL_PATH = os.path.join(BASE_DIR, "sentiment_model.pkl")
 TFIDF_PATH = os.path.join(BASE_DIR, "tfidf_vectorizer.pkl")
 
 DATA_PATH = os.path.join(BASE_DIR, "sentiment_counts.csv")
+
+DATASET_PATH = os.path.join(BASE_DIR, "dataset", "processed_data.csv")
+
+@st.cache_data
+def load_full_dataset():
+    return pd.read_csv(DATASET_PATH)
 # ---------------- LOAD MODEL ----------------
 
 @st.cache_resource
@@ -234,6 +240,44 @@ elif page == "Dataset Dashboard":
 
     st.subheader("Sentiment Summary")
     st.dataframe(counts_df, use_container_width=True)
+        # Complete Dataset Display
+
+    st.divider()
+
+    st.header("📁 Complete Dataset")
+    st.write("All records from the original dataset")
+
+    full_df = load_full_dataset()
+
+    st.metric("Total Dataset Records", f"{len(full_df):,}")
+    st.metric("Total Columns", len(full_df.columns))
+
+    st.subheader("Dataset Columns")
+    st.write(list(full_df.columns))
+
+    search_text = st.text_input(
+        "🔍 Search Dataset",
+        placeholder="Enter text to search..."
+    )
+
+    if search_text:
+        filtered_df = full_df[
+            full_df.astype(str).apply(
+                lambda col: col.str.contains(
+                    search_text, case=False, na=False
+                )
+            ).any(axis=1)
+        ]
+    else:
+        filtered_df = full_df
+
+    st.write(f"Showing {len(filtered_df):,} records")
+
+    st.dataframe(
+        filtered_df,
+        use_container_width=True,
+        height=500
+    )
 
     fig, ax = plt.subplots()
     counts_df.set_index("sentiment_label")["count"].plot(
