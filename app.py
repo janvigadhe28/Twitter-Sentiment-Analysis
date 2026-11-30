@@ -68,16 +68,11 @@ textarea {
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-MODEL_PATH = os.path.join(
-    BASE_DIR, "outputs", "sentiment_model.pkl"
-)
+MODEL_PATH = os.path.join(BASE_DIR, "sentiment_model.pkl")
 
-TFIDF_PATH = os.path.join(
-    BASE_DIR, "outputs", "tfidf_vectorizer.pkl"
-)
+TFIDF_PATH = os.path.join(BASE_DIR, "tfidf_vectorizer.pkl")
 
- DATA_PATH = os.path.join(BASE_DIR, "outputs", "sentiment_counts.csv")
-
+DATA_PATH = os.path.join(BASE_DIR, "sentiment_counts.csv")
 # ---------------- LOAD MODEL ----------------
 
 @st.cache_resource
